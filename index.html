@@ -417,6 +417,29 @@
     .testimonial-card.featured .testimonial-avatar { background: #0B1628; color: #E2C068; border-color: #0B1628; box-shadow: 0 0 0 4px rgba(11,22,40,0.2); }
     @media (prefers-reduced-motion: reduce) { .testimonial-card.bubble:hover { transform: none; } }
 
+
+    /* ── CONTACT STRIP + FOOTER SOCIALS ── */
+    .contact-strip { padding: 3rem 8% 4rem; }
+    .cs-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem 2rem; flex-wrap: wrap; padding: 1.6rem 1.8rem; border-radius: 28px 10px 28px 10px; border: 1.5px solid var(--border2);
+      background: radial-gradient(120% 160% at 0% 0%, var(--gold-glow) 0%, var(--navy2) 55%); }
+    .cs-head { flex: 0 0 auto; }
+    .cs-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+    .cs-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--white); line-height: 1.2; margin-top: 0.2rem; }
+    .cs-items { flex: 1 1 520px; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .cs-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1rem 0.45rem 0.45rem; border-radius: 999px; background: var(--navy); border: 1.5px solid var(--border2); text-decoration: none; color: inherit; transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), border-color 0.2s; min-width: 0; }
+    a.cs-item:hover { transform: translateY(-3px) rotate(-1deg); border-color: var(--gold); }
+    .cs-ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); background: var(--navy3); border: 1.5px solid var(--gold); flex-shrink: 0; }
+    .cs-lbl { display: block; font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .cs-val { display: block; font-size: 0.84rem; color: var(--offwhite); font-weight: 500; overflow-wrap: anywhere; }
+    .cs-btn { flex: 0 0 auto; }
+    .ft-socials { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .ft-soc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); border: 1.5px solid var(--border2); background: var(--navy2); transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), background 0.2s, color 0.2s, border-color 0.2s; }
+    .ft-soc:hover { transform: translateY(-4px) rotate(-8deg) scale(1.08); background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .ft-soc:focus-visible { outline: 3px solid var(--gold2); outline-offset: 3px; }
+    .ft-contact { margin-bottom: 0.5rem; color: var(--text); }
+    @media (max-width: 640px) { .contact-strip { padding: 2rem 5% 3rem; } .cs-inner { padding: 1.3rem 1.1rem; } .cs-btn { width: 100%; text-align: center; } }
+    @media (prefers-reduced-motion: reduce) { a.cs-item:hover, .ft-soc:hover { transform: none; } }
+
     /* ── EXPERIENCE ── */
     .nav-links a { white-space: nowrap; }
     @media (min-width: 641px) and (max-width: 1100px) {
@@ -750,6 +773,18 @@
       </figure>
     </div>
   </section>
+
+  <section class="contact-strip" aria-label="Contact me">
+    <div class="cs-inner reveal">
+      <div class="cs-head"><span class="cs-eyebrow">Contact me</span><h3 class="cs-title">Let's work together</h3></div>
+      <div class="cs-items">
+        <a class="cs-item" href="mailto:dagemteshome4@gmail.com"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><span class="cs-lbl">Email</span><span class="cs-val">dagemteshome4@gmail.com</span></span></a>
+        <a class="cs-item" href="tel:+251933907735"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="cs-lbl">Phone</span><span class="cs-val">+251 933 907 735</span></span></a>
+        <div class="cs-item"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="cs-lbl">Address</span><span class="cs-val">Addis Ababa, Ethiopia</span></span></div>
+      </div>
+      <a href="#" class="btn-gold cs-btn" onclick="showPage('contact'); return false;">Hire Me</a>
+    </div>
+  </section>
 </div>
 
 <!-- ══ ABOUT PAGE ══ -->
@@ -820,6 +855,18 @@
       </div>
     </div>
   </div>
+
+  <section class="contact-strip" aria-label="Contact me">
+    <div class="cs-inner reveal">
+      <div class="cs-head"><span class="cs-eyebrow">Contact me</span><h3 class="cs-title">Let's work together</h3></div>
+      <div class="cs-items">
+        <a class="cs-item" href="mailto:dagemteshome4@gmail.com"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><span class="cs-lbl">Email</span><span class="cs-val">dagemteshome4@gmail.com</span></span></a>
+        <a class="cs-item" href="tel:+251933907735"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="cs-lbl">Phone</span><span class="cs-val">+251 933 907 735</span></span></a>
+        <div class="cs-item"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="cs-lbl">Address</span><span class="cs-val">Addis Ababa, Ethiopia</span></span></div>
+      </div>
+      <a href="#" class="btn-gold cs-btn" onclick="showPage('contact'); return false;">Hire Me</a>
+    </div>
+  </section>
 </div>
 
 <!-- ══ EXPERIENCE PAGE ══ -->
@@ -1032,15 +1079,19 @@
       </div>
     </div>
 
-    <div class="exp-cta reveal">
-      <h3 class="section-title" style="font-size:1.6rem;margin-bottom:0.6rem;">Let's Build Something Together</h3>
-      <p class="exp-intro" style="margin:0 auto;">See my work, or say hello.</p>
-      <div class="hero-actions">
-        <a href="#" class="btn-gold" onclick="showPage('portfolio'); return false;">View Portfolio</a>
-        <a href="#" class="btn-ghost" onclick="showPage('contact'); return false;">Start a Project</a>
-      </div>
-    </div>
   </div>
+
+  <section class="contact-strip" aria-label="Contact me">
+    <div class="cs-inner reveal">
+      <div class="cs-head"><span class="cs-eyebrow">Contact me</span><h3 class="cs-title">Let's work together</h3></div>
+      <div class="cs-items">
+        <a class="cs-item" href="mailto:dagemteshome4@gmail.com"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><span class="cs-lbl">Email</span><span class="cs-val">dagemteshome4@gmail.com</span></span></a>
+        <a class="cs-item" href="tel:+251933907735"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="cs-lbl">Phone</span><span class="cs-val">+251 933 907 735</span></span></a>
+        <div class="cs-item"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="cs-lbl">Address</span><span class="cs-val">Addis Ababa, Ethiopia</span></span></div>
+      </div>
+      <a href="#" class="btn-gold cs-btn" onclick="showPage('contact'); return false;">Hire Me</a>
+    </div>
+  </section>
 </div>
 
 <!-- ══ PORTFOLIO PAGE ══ -->
@@ -1135,6 +1186,18 @@
       </div>
     </div>
   </div>
+
+  <section class="contact-strip" aria-label="Contact me">
+    <div class="cs-inner reveal">
+      <div class="cs-head"><span class="cs-eyebrow">Contact me</span><h3 class="cs-title">Let's work together</h3></div>
+      <div class="cs-items">
+        <a class="cs-item" href="mailto:dagemteshome4@gmail.com"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><span class="cs-lbl">Email</span><span class="cs-val">dagemteshome4@gmail.com</span></span></a>
+        <a class="cs-item" href="tel:+251933907735"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="cs-lbl">Phone</span><span class="cs-val">+251 933 907 735</span></span></a>
+        <div class="cs-item"><span class="cs-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="cs-lbl">Address</span><span class="cs-val">Addis Ababa, Ethiopia</span></span></div>
+      </div>
+      <a href="#" class="btn-gold cs-btn" onclick="showPage('contact'); return false;">Hire Me</a>
+    </div>
+  </section>
 </div>
 
 <!-- ══ CONTACT PAGE ══ -->
@@ -1218,7 +1281,9 @@
 </div>
 
 <footer>
-  <p><span class="gold-t">Dagopia Tech</span> &nbsp;&middot;&nbsp; Portfolio of Dagem Teshome &nbsp;&middot;&nbsp; Your vision. My craft. A better digital presence. &nbsp;&middot;&nbsp; &copy; 2025</p>
+  <div class="ft-socials"><a class="ft-soc" href="https://www.linkedin.com/in/dagopia-teshome/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a class="ft-soc" href="https://www.instagram.com/dagu_teshe/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a class="ft-soc" href="https://www.tiktok.com/@dagiteshee" target="_blank" rel="noopener" aria-label="TikTok @dagiteshee" title="TikTok @dagiteshee"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a><a class="ft-soc" href="https://www.tiktok.com/@dagopia.tech" target="_blank" rel="noopener" aria-label="TikTok @dagopia.tech" title="TikTok @dagopia.tech"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a><a class="ft-soc" href="mailto:dagemteshome4@gmail.com" aria-label="Email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></div>
+  <p class="ft-contact">dagemteshome4@gmail.com &nbsp;&middot;&nbsp; +251 933 907 735 &nbsp;&middot;&nbsp; Addis Ababa, Ethiopia</p>
+  <p><span class="gold-t">Dagopia Tech</span> &nbsp;&middot;&nbsp; Portfolio of Dagem Teshome &nbsp;&middot;&nbsp; &copy; 2026</p>
 </footer>
 
 <script>
