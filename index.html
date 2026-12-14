@@ -1439,6 +1439,7 @@
     const btn = document.getElementById('formSubmitBtn');
     formSuccess.style.display = 'none';
     formError.style.display = 'none';
+    const cardHead = document.querySelector('.form-card-head'); if (cardHead) cardHead.style.display = '';
     btn.disabled = true;
     const originalLabel = btn.textContent;
     btn.textContent = 'Sending...';
@@ -1515,7 +1516,7 @@
       title.append('ሰላም, ');
       const nm = document.createElement('em');
       nm.textContent = payload.firstName;
-      title.append(nm, '! I got your message \u{1F389}');
+      title.append(nm, '! I got your message');
       const body = document.createElement('p');
       body.className = 'ps-body';
       const strong = document.createElement('strong');
@@ -1525,11 +1526,13 @@
       body.append(strong, ' Your idea is already in my inbox. Keep an eye on ', em, ', my reply is on its way within 24 hours.');
       const sign = document.createElement('div');
       sign.className = 'ps-sign';
-      sign.append('Talk to you soon \u2728', document.createElement('br'), '\u2014 Dagem Teshome');
+      sign.append('Talk to you soon', document.createElement('br'), '\u2014 Dagem Teshome');
       txt.append(title, body, sign);
       row.append(ph, txt);
       formSuccess.append(conf, row);
       formSuccess.style.display = 'block';
+      // The pop-up greets with \u1230\u120b\u121d, so hide the card's "Say hello" header while it shows
+      const head = document.querySelector('.form-card-head'); if (head) head.style.display = 'none';
       formSuccess.setAttribute('tabindex', '-1');
       formSuccess.focus();
       ['fname','lname','femail','fsubject','fmessage'].forEach(id => {
