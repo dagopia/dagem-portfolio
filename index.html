@@ -297,7 +297,7 @@
     .ps-title em { color: var(--gold2); font-style: normal; }
     .ps-body { font-size: 0.86rem; line-height: 1.6; color: var(--text); }
     .ps-body strong { color: var(--offwhite); }
-    .ps-sign { margin-top: 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); letter-spacing: 0.05em; }
+    .ps-sign { margin-top: 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--gold); letter-spacing: 0.04em; line-height: 1.7; }
     .ps-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
     .ps-confetti i { position: absolute; top: -12px; width: 7px; height: 11px; border-radius: 2px; opacity: 0; animation: psFall 1.9s ease-in forwards; }
     @keyframes psPop { 0% { transform: scale(0.3) rotate(-15deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
@@ -1512,18 +1512,20 @@
       const txt = document.createElement('div');
       const title = document.createElement('div');
       title.className = 'ps-title';
-      title.append('Woohoo, ');
+      title.append('ሰላም, ');
       const nm = document.createElement('em');
       nm.textContent = payload.firstName;
-      title.append(nm, '! Message landed');
+      title.append(nm, '! I got your message \u{1F389}');
       const body = document.createElement('p');
       body.className = 'ps-body';
       const strong = document.createElement('strong');
-      strong.textContent = "Thanks, I'll reach out to you soon!";
-      body.append(strong, " Your idea is already in my inbox, and I'm excited to hear more. Keep an eye on " + payload.email + ', my reply is on its way within 24 hours.');
+      strong.textContent = "I'll reach out to you soon!";
+      const em = document.createElement('strong');
+      em.textContent = payload.email;
+      body.append(strong, ' Your idea is already in my inbox. Keep an eye on ', em, ', my reply is on its way within 24 hours.');
       const sign = document.createElement('div');
       sign.className = 'ps-sign';
-      sign.textContent = '\u2014 Dagem \u00B7 Talk soon \u2728';
+      sign.append('Talk to you soon \u2728', document.createElement('br'), '\u2014 Dagem Teshome');
       txt.append(title, body, sign);
       row.append(ph, txt);
       formSuccess.append(conf, row);
