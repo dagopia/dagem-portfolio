@@ -1399,6 +1399,9 @@
   // Form submissions are emailed to Dagem through FormSubmit (https://formsubmit.co).
   // The first submission sends a one-time activation email to this address; click it once.
   const FORM_ENDPOINT = 'https://formsubmit.co/ajax/tdaguti@gmail.com';
+  // Web3Forms (preferred, more reliable): paste the free access key from web3forms.com here.
+  // While it is empty the form falls back to FormSubmit above.
+  const WEB3FORMS_KEY = '';
 
   // Project type chips (keep the hidden select in sync for the submit payload)
   document.querySelectorAll('.chip').forEach(chip => {
@@ -1447,8 +1450,8 @@
       projectType: document.getElementById('fsubject').value,
       message: document.getElementById('fmessage').value.trim(),
     };
-    // Subject line of the notification email Formspree sends to Dagem.
-    // Formspree also uses the "email" field as Reply-To, so replying goes straight to the visitor.
+    // Subject line of the notification email sent to Dagem.
+    // The visitor's email is set as Reply-To, so replying goes straight to them.
     payload._subject = 'New portfolio inquiry from ' + payload.firstName + ' ' + payload.lastName +
       (payload.projectType ? ' (' + payload.projectType + ')' : '');
 
@@ -1456,12 +1459,31 @@
       payload._template = 'table';
       payload._captcha = 'false';
       payload._replyto = payload.email;
-      const res = await fetch(FORM_ENDPOINT, {
+      const useW3F = !!WEB3FORMS_KEY;
+      if (useW3F) {
+        payload.access_key = WEB3FORMS_KEY;
+        payload.subject = payload._subject;
+        payload.from_name = 'Dagem Portfolio';
+        payload.name = payload.firstName + ' ' + payload.lastName;
+        payload.replyto = payload.email;
+        payload.botcheck = '';
+      }
+      // Give up after 20s so visitors never wait forever on a slow form service
+      const ctrl = new AbortController();
+      const timer = setTimeout(function () { ctrl.abort(); }, 20000);
+      const res = await fetch(useW3F ? 'https://api.web3forms.com/submit' : FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
+        signal: ctrl.signal,
       });
-      if (!res.ok) throw new Error('Form submission failed');
+      clearTimeout(timer);
+      // Both services can answer 200 while refusing the message (e.g. "needs activation"),
+      // so only show success when the reply really says success.
+      const data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !(data.success === true || data.success === 'true')) {
+        throw new Error(data.message || 'Form submission failed');
+      }
 
       // Playful custom success message (textContent keeps visitor input safe)
       formSuccess.textContent = '';
