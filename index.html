@@ -440,6 +440,20 @@
     @media (max-width: 640px) { .contact-strip { padding: 2rem 5% 3rem; } .cs-inner { padding: 1.3rem 1.1rem; } .cs-btn { width: 100%; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { a.cs-item:hover, .ft-soc:hover { transform: none; } }
 
+
+    /* ── EXPERIENCE TABS ── */
+    .exp-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.5rem 0 1.8rem; padding: 0.4rem; border: 1.5px solid var(--border2); border-radius: 999px; background: var(--navy2); width: fit-content; max-width: 100%; }
+    .exp-tab { font: 600 0.85rem 'Inter', sans-serif; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.7rem 1.2rem; min-height: 44px; cursor: pointer; transition: color 0.2s, background 0.25s, transform 0.25s cubic-bezier(.34,1.56,.64,1); }
+    .exp-tab:hover { color: var(--gold2); transform: translateY(-2px); }
+    .exp-tab[aria-selected="true"] { background: var(--gold); color: var(--navy); box-shadow: 0 6px 18px var(--gold-glow); }
+    :root[data-theme="light"] .exp-tab[aria-selected="true"] { color: #fff; }
+    .exp-tab:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+    .exp-panel { animation: panelIn 0.45s ease both; }
+    .exp-panel .exp-timeline { margin-top: 0; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 640px) { .exp-tabs { border-radius: 20px; width: 100%; } .exp-tab { flex: 1 1 100%; } }
+    @media (prefers-reduced-motion: reduce) { .exp-panel { animation: none; } .exp-tab:hover { transform: none; } }
+
     /* ── EXPERIENCE ── */
     .nav-links a { white-space: nowrap; }
     @media (min-width: 641px) and (max-width: 1100px) {
@@ -727,6 +741,9 @@
     </div>
     <div class="clients-strip">
       <div class="client-badge reveal">GAMCC</div>
+      <div class="client-badge reveal">Extensia</div>
+      <div class="client-badge reveal">WEO Marketly</div>
+      <div class="client-badge reveal">Go Digital</div>
       <div class="client-badge reveal">LoanLinket</div>
       <div class="client-badge reveal">Shebapath Travel</div>
       <div class="client-badge reveal">Wonder Ethiopia Tour</div>
@@ -880,16 +897,13 @@
   </div>
 
   <div class="exp-body">
-    <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Work History</div></div>
-    <h3 class="section-title" style="font-size:1.8rem;">Tech &amp; Web Development</h3>
-
+    <div class="exp-tabs" role="tablist" aria-label="Experience categories">
+      <button class="exp-tab" role="tab" id="tab-tech" aria-controls="panel-tech" aria-selected="true" tabindex="0">&#128187; Tech &amp; Web Development</button>
+      <button class="exp-tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1">&#127897;&#65039; Media &amp; Broadcasting</button>
+      <button class="exp-tab" role="tab" id="tab-academic" aria-controls="panel-academic" aria-selected="false" tabindex="-1">&#127891; Academic</button>
+    </div>
+    <div class="exp-panel" role="tabpanel" id="panel-tech" aria-labelledby="tab-tech">
     <ol class="exp-timeline">
-      <li>Turn UI/UX designs into functional pages and integrate REST APIs.</li>
-          </ul>
-          <div class="project-tags"><span class="project-tag">React.js</span><span class="project-tag">JavaScript</span><span class="project-tag">REST APIs</span><span class="project-tag">Remote</span></div>
-        </article>
-      </li>
-
       <li class="exp-item reveal">
         <span class="exp-dot" aria-hidden="true"></span>
         <article class="exp-card">
@@ -980,11 +994,9 @@
         </article>
       </li>
     </ol>
-
-    <div class="exp-skills">
-      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Beyond Development</div></div>
-      <h3 class="section-title" style="font-size:1.8rem;">Media &amp; Broadcasting</h3>
-      <ol class="exp-timeline">
+    </div>
+    <div class="exp-panel" role="tabpanel" id="panel-media" aria-labelledby="tab-media" hidden>
+    <ol class="exp-timeline">
       <li class="exp-item reveal">
         <span class="exp-dot" aria-hidden="true"></span>
         <article class="exp-card">
@@ -1039,11 +1051,8 @@
       </li>
       </ol>
     </div>
-
-    <div class="exp-skills">
-      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Education</div></div>
-      <h3 class="section-title" style="font-size:1.8rem;">Academic Background</h3>
-      <article class="exp-card reveal" style="margin-top:1.5rem;">
+    <div class="exp-panel" role="tabpanel" id="panel-academic" aria-labelledby="tab-academic" hidden>
+      <article class="exp-card reveal">
         <div class="exp-head" style="margin-bottom:0;">
           <div>
             <h4 class="exp-role">BSc in Software Engineering</h4>
@@ -2108,6 +2117,30 @@
       renderer.render(scene, camera);
     }
     frame();
+  });
+})();
+</script>
+<script>
+/* Accessible experience tabs (click + arrow keys) */
+(function () {
+  const tabs = Array.from(document.querySelectorAll('.exp-tab'));
+  function select(t, focus) {
+    tabs.forEach(function (x) {
+      const on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(x.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on) panel.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('visible'); });
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+    });
   });
 })();
 </script>
