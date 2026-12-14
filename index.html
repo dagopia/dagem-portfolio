@@ -41,16 +41,16 @@
       transform: translateY(-50%);
       width: 680px;
       height: 680px;
-      opacity: 0.55;
+      opacity: 1;
       pointer-events: none;
       z-index: 0;
     }
     .home-hero > *:not(#globeCanvas) { position: relative; z-index: 1; }
     @media (max-width: 900px) {
-      #globeCanvas { width: 400px; height: 400px; right: -20%; opacity: 0.3; }
+      #globeCanvas { width: 460px; height: 460px; right: -22%; opacity: 0.45; }
     }
     @media (max-width: 640px) {
-      #globeCanvas { width: 280px; height: 280px; right: -30%; opacity: 0.2; top: 40%; }
+      #globeCanvas { width: 340px; height: 340px; right: -38%; opacity: 0.3; top: 38%; }
     }
 
     /* ── NAV ── */
@@ -397,6 +397,7 @@
     /* ── SPEECH-BUBBLE TESTIMONIALS ── */
     .testi-sub { text-align: center; color: var(--muted); font-size: 0.95rem; max-width: 560px; margin: 0.4rem auto 0; }
     .home-testimonials .testimonials-grid { gap: 2rem; margin-top: 2.5rem; padding-bottom: 2rem; align-items: start; }
+    @media (min-width: 900px) { .home-testimonials .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; margin-left: auto; margin-right: auto; } }
     .testimonial-card.bubble { position: relative; margin: 0; padding: 1.5rem 1.5rem 1.6rem; border-radius: 22px; border: 2px solid transparent; overflow: visible;
       background: linear-gradient(var(--navy2), var(--navy2)) padding-box, linear-gradient(140deg, var(--gold2), var(--gold) 45%, #2f5fb3) border-box; }
     .testimonial-card.bubble::after { content: ''; position: absolute; left: 50%; bottom: -17px; width: 30px; height: 30px; margin-left: -15px; transform: rotate(45deg);
@@ -662,21 +663,21 @@
 <div class="page active" id="page-home">
   <section class="home-hero">
     <canvas id="globeCanvas"></canvas>
-    <div class="hero-tag"><span class="hero-dot"></span> Now accepting new projects</div>
+    <div class="hero-tag"><span class="hero-dot"></span> Open to work &amp; freelance projects</div>
     <h1 class="hero-headline">
       Turning ideas into<br/>
       powerful <span class="gold"><span id="typed-text">digital experiences</span><span class="cursor"></span></span>
     </h1>
-    <p class="hero-sub">I'm <strong style="color:var(--offwhite);">Dagem Teshome</strong>, a front-end and WordPress developer. Dagopia Tech is my portfolio, where I share the modern, responsive, high-performing websites I build to help businesses grow online.</p>
+    <p class="hero-sub">I'm <strong style="color:var(--offwhite);">Dagem Teshome</strong>. Front-end &amp; WordPress developer, QA tester, radio host. I build fast, beautiful websites.</p>
     <div class="hero-actions">
       <a href="#" class="btn-gold" onclick="showPage('portfolio'); return false;">View My Work</a>
-      <a href="#" class="btn-ghost" onclick="showPage('contact'); return false;">Start a Project</a>
+      <a href="#" class="btn-ghost" onclick="showPage('contact'); return false;">Hire Me</a>
     </div>
     <div class="hero-stats">
-      <div><div class="hstat-num" data-count="true">10+</div><div class="hstat-label">Projects Delivered</div></div>
-      <div><div class="hstat-num" data-count="true">100%</div><div class="hstat-label">Client Satisfaction</div></div>
+      <div><div class="hstat-num" data-count="true">20+</div><div class="hstat-label">Websites Built</div></div>
+      <div><div class="hstat-num" data-count="true">3+</div><div class="hstat-label">Years Experience</div></div>
       <div><div class="hstat-num" data-count="true">5+</div><div class="hstat-label">Industries Served</div></div>
-      <div><div class="hstat-num" data-count="true">24/7</div><div class="hstat-label">Support Available</div></div>
+      <div><div class="hstat-num" data-count="true">100%</div><div class="hstat-label">Client Satisfaction</div></div>
     </div>
   </section>
 
@@ -687,15 +688,14 @@
       <div class="strip-line"></div>
     </div>
     <div class="services-grid">
-      <div class="svc-card reveal"><div class="svc-icon">🌐</div><div class="svc-title">Business Websites</div><div class="svc-desc">Professional corporate sites that build credibility and attract customers.</div></div>
-      <div class="svc-card reveal"><div class="svc-icon">🛒</div><div class="svc-title">eCommerce</div><div class="svc-desc">Powerful online stores with seamless checkout and inventory management.</div></div>
-      <div class="svc-card reveal"><div class="svc-icon">📱</div><div class="svc-title">Responsive Design</div><div class="svc-desc">Mobile-first websites that look and work perfectly on every device.</div></div>
-      <div class="svc-card reveal"><div class="svc-icon">⚡</div><div class="svc-title">Performance & SEO</div><div class="svc-desc">Fast-loading, search-optimized sites that rank and convert.</div></div>
-      <div class="svc-card reveal"><div class="svc-icon">🔄</div><div class="svc-title">Redesign & Modernization</div><div class="svc-desc">Transform outdated sites into modern, high-performing digital assets.</div></div>
-      <div class="svc-card reveal"><div class="svc-icon">🛠️</div><div class="svc-title">Maintenance & Support</div><div class="svc-desc">Ongoing care, updates, and support to keep your site running smoothly.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">🌐</div><div class="svc-title">Business Websites</div><div class="svc-desc">Credible sites that win customers.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">🛒</div><div class="svc-title">eCommerce</div><div class="svc-desc">Stores with smooth checkout.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">📱</div><div class="svc-title">Responsive Design</div><div class="svc-desc">Perfect on every screen.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">⚡</div><div class="svc-title">Performance & SEO</div><div class="svc-desc">Fast sites that rank.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">🔄</div><div class="svc-title">Redesign & Modernization</div><div class="svc-desc">Old sites, made new.</div></div>
+      <div class="svc-card reveal"><div class="svc-icon">🛠️</div><div class="svc-title">Maintenance & Support</div><div class="svc-desc">Updates, fixes, peace of mind.</div></div>
     </div>
   </section>
-git 
   <section class="home-clients">
     <div class="strip-header">
       <div class="strip-line"></div>
@@ -703,6 +703,7 @@ git
       <div class="strip-line"></div>
     </div>
     <div class="clients-strip">
+      <div class="client-badge reveal">GAMCC</div>
       <div class="client-badge reveal">LoanLinket</div>
       <div class="client-badge reveal">Shebapath Travel</div>
       <div class="client-badge reveal">Wonder Ethiopia Tour</div>
@@ -720,6 +721,13 @@ git
     <p class="testi-sub">Don't just take my word for it. Here's what clients say about working with me.</p>
     <div class="testimonials-grid">
       <figure class="testimonial-card bubble reveal featured">
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">BF</div>
+          <div><div class="testimonial-name">Bassem Fakhoury</div><div class="testimonial-role">Director, Georgia Muslim Chamber of Commerce (GAMCC)</div><div class="testimonial-rating" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5.0</div></div>
+        </div>
+        <blockquote><p class="testimonial-quote">"Dagem Teshome supported the Chamber with excellence and professionalism for the last few months. Highly recommend her."</p></blockquote>
+      </figure>
+      <figure class="testimonial-card bubble reveal">
         <div class="testimonial-author">
           <div class="testimonial-avatar">AT</div>
           <div><div class="testimonial-name">Abnet Tadesse</div><div class="testimonial-role">Former General Manager, LoanLinket</div><div class="testimonial-rating" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5.0</div></div>
@@ -752,9 +760,8 @@ git
       <div>
         <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">About Me</div></div>
         <h2 class="section-title">Turning Ideas Into Powerful Digital Experiences</h2>
-        <p class="about-bio">I'm <strong>Dagem Teshome</strong>, a front-end and WordPress developer with a BSc in Software Engineering. <strong>Dagopia Tech</strong> is my portfolio and personal brand. I help businesses, organizations, and entrepreneurs build a strong, professional presence online with modern, responsive, user-friendly websites.</p>
-        <p class="about-bio">My approach combines <strong>technology, creativity, and business strategy</strong> to deliver solutions tailored to each client's needs, from business websites and WordPress development to eCommerce, redesign, and ongoing support.</p>
-        <p class="about-bio">I focus on building websites that are <strong>fast, functional, secure, and easy to manage</strong>.</p>
+        <p class="about-bio"><strong>Dagem Teshome</strong> · Front-end &amp; WordPress developer · BSc Software Engineering (AASTU) · Addis Ababa.</p>
+        <p class="about-bio">I design, build and test websites that are <strong>fast, secure and easy to manage</strong>. Dagopia Tech is my portfolio brand.</p>
         <div class="avail-badge">
           <div class="avail-dot"></div>
           <div class="avail-text"><strong>Now accepting new clients</strong><br/>Remote &amp; in-person projects welcome</div>
@@ -768,7 +775,7 @@ git
 
   <div class="about-stats">
     <div class="about-stats-grid">
-      <div class="astat"><div class="astat-num">0</div><div class="astat-label">Projects Delivered</div></div>
+      <div class="astat"><div class="astat-num">0</div><div class="astat-label">Websites Built</div></div>
       <div class="astat"><div class="astat-num">0</div><div class="astat-label">Industries Served</div></div>
       <div class="astat"><div class="astat-num">0</div><div class="astat-label">Client Satisfaction</div></div>
     </div>
@@ -795,12 +802,12 @@ git
     <div class="why-dagopia">
       <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Why Work With Me?</div></div>
       <h3 class="section-title" style="font-size:1.7rem;">More Than Just a Website</h3>
-      <p class="about-bio" style="margin-bottom:0;">I believe a website should be more than just an online presence — it should be a <strong>powerful business tool</strong> that builds credibility, attracts customers, generates leads, and supports long-term growth.</p>
+      <p class="about-bio" style="margin-bottom:0;">A website should be a <strong>business tool</strong>, not just a page.</p>
       <div class="why-grid" style="margin-top:2rem;">
-        <div class="why-item reveal"><div class="why-icon">🎯</div><div class="why-title">Goal-Focused</div><div class="why-desc">I work closely with clients to understand their goals and build toward measurable outcomes.</div></div>
-        <div class="why-item reveal"><div class="why-icon">💡</div><div class="why-title">Creative + Strategic</div><div class="why-desc">I combine design creativity with business strategy to deliver sites that truly perform.</div></div>
-        <div class="why-item reveal"><div class="why-icon">🤝</div><div class="why-title">Client Partnership</div><div class="why-desc">I work with you directly, from first concept through launch and beyond.</div></div>
-        <div class="why-item reveal"><div class="why-icon">🔒</div><div class="why-title">Reliable & Secure</div><div class="why-desc">Every site I build is fast, secure, tested carefully, and engineered for long-term stability.</div></div>
+        <div class="why-item reveal"><div class="why-icon">🎯</div><div class="why-title">Goal-Focused</div><div class="why-desc">Built around your goals.</div></div>
+        <div class="why-item reveal"><div class="why-icon">💡</div><div class="why-title">Creative + Strategic</div><div class="why-desc">Design that performs.</div></div>
+        <div class="why-item reveal"><div class="why-icon">🤝</div><div class="why-title">Client Partnership</div><div class="why-desc">You work with me directly.</div></div>
+        <div class="why-item reveal"><div class="why-icon">🔒</div><div class="why-title">Reliable & Secure</div><div class="why-desc">QA-tested before launch.</div></div>
       </div>
     </div>
 
@@ -821,7 +828,7 @@ git
     <div class="exp-hero-inner">
       <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Career</div></div>
       <h2 class="section-title">My Experience</h2>
-      <p class="exp-intro">I'm <strong>Dagem Teshome</strong>, a front-end and WordPress developer with a background in <strong>QA testing, customer success, and broadcasting</strong>. I've built and customized <strong>20+ websites</strong>, and I bring the same care for quality and clear communication to every project.</p>
+      <p class="exp-intro"><strong>3+ years</strong> in web development &amp; QA · <strong>20+ websites</strong> · <strong>4+ years</strong> on radio.</p>
     </div>
   </div>
 
@@ -843,7 +850,6 @@ git
           <ul class="exp-points">
             <li>Build and maintain responsive websites and web apps with HTML, CSS, JavaScript, and React.js.</li>
             <li>Turn UI/UX designs into functional pages and integrate REST APIs.</li>
-            <li>Test, debug, and improve performance alongside international remote teams.</li>
           </ul>
           <div class="project-tags"><span class="project-tag">React.js</span><span class="project-tag">JavaScript</span><span class="project-tag">REST APIs</span><span class="project-tag">Remote</span></div>
         </article>
@@ -862,7 +868,6 @@ git
           <ul class="exp-points">
             <li>Developed and maintained company websites and web applications.</li>
             <li>Turned UI/UX requirements into functional pages, customizing layouts, components, and features.</li>
-            <li>Tested sites, fixed bugs and technical issues, and collaborated with a remote team.</li>
           </ul>
           <div class="project-tags"><span class="project-tag">Web Development</span><span class="project-tag">UI/UX</span><span class="project-tag">Testing</span><span class="project-tag">Remote</span></div>
         </article>
@@ -881,7 +886,6 @@ git
           <ul class="exp-points">
             <li>Build websites for businesses, consultants, travel companies, and import/export firms.</li>
             <li>Develop and customize WordPress sites with Elementor and Gutenberg.</li>
-            <li>Provide maintenance, SEO, digital marketing, and social media support.</li>
           </ul>
           <div class="project-tags"><span class="project-tag">WordPress</span><span class="project-tag">Elementor</span><span class="project-tag">SEO</span><span class="project-tag">Digital Marketing</span></div>
         </article>
@@ -900,7 +904,6 @@ git
           <ul class="exp-points">
             <li>Supported nonprofit partners across 50+ WhatsApp support groups, from onboarding to feature updates.</li>
             <li>Ran UAT, functional testing, and data validation across Production, Demo, and QA environments.</li>
-            <li>Managed CRM data, lead generation, and email campaigns in GoHighLevel (GHL).</li>
           </ul>
           <div class="project-tags"><span class="project-tag">Customer Success</span><span class="project-tag">UAT</span><span class="project-tag">QA</span><span class="project-tag">GoHighLevel</span></div>
         </article>
@@ -919,7 +922,6 @@ git
           <ul class="exp-points">
             <li>Developed and maintained responsive WordPress websites with custom code.</li>
             <li>Integrated RESTful APIs for real-time data display.</li>
-            <li>Improved site security and performance, and supported clients with maintenance.</li>
           </ul>
           <div class="project-tags"><span class="project-tag">WordPress</span><span class="project-tag">REST APIs</span><span class="project-tag">Responsive Design</span></div>
         </article>
@@ -938,7 +940,6 @@ git
           <ul class="exp-points">
             <li>Developed websites and web applications across frontend and backend.</li>
             <li>Turned business requirements into working software, from analysis to documentation.</li>
-            <li>Worked with HTML, CSS, JavaScript, WordPress, and databases.</li>
           </ul>
           <div class="project-tags"><span class="project-tag">Full-Stack</span><span class="project-tag">JavaScript</span><span class="project-tag">WordPress</span><span class="project-tag">Databases</span></div>
         </article>
@@ -1033,7 +1034,7 @@ git
 
     <div class="exp-cta reveal">
       <h3 class="section-title" style="font-size:1.6rem;margin-bottom:0.6rem;">Let's Build Something Together</h3>
-      <p class="exp-intro" style="margin:0 auto;">See the websites I've built, or tell me about your project.</p>
+      <p class="exp-intro" style="margin:0 auto;">See my work, or say hello.</p>
       <div class="hero-actions">
         <a href="#" class="btn-gold" onclick="showPage('portfolio'); return false;">View Portfolio</a>
         <a href="#" class="btn-ghost" onclick="showPage('contact'); return false;">Start a Project</a>
@@ -1055,7 +1056,7 @@ git
         <div class="eyebrow-line"></div>
       </div>
       <h2 class="section-title" style="text-align:center;font-size:clamp(2rem,5vw,3.8rem);">Websites Built for <span style="color:var(--gold2);"><span id="portfolioTyped"></span><span class="cursor"></span></span></h2>
-      <p style="text-align:center;color:var(--muted);font-size:1rem;max-width:520px;margin:0 auto;">Every project crafted with purpose — from FinTech platforms to tourism destinations and hospitality brands.</p>
+      <p style="text-align:center;color:var(--muted);font-size:1rem;max-width:520px;margin:0 auto;">FinTech, tourism, hospitality and coffee brands.</p>
     </div>
   </div>
 
@@ -1080,7 +1081,7 @@ git
         <div class="project-body">
           <div class="project-tags"><span class="project-tag">Finance</span><span class="project-tag">FinTech</span><span class="project-tag">Responsive</span></div>
           <div class="project-name">LoanLinket Website</div>
-          <p class="project-desc">A sleek financial platform website for LoanLinket (loanlinket.com) — designed to ease access to loans with a clean, professional, and fully responsive experience.</p>
+          <p class="project-desc">Loan platform site. Clean, trusted, fully responsive.</p>
           <div class="project-links"><a href="https://loanlinket.com" target="_blank" class="project-link">↗ Live Site</a></div>
         </div>
       </div>
@@ -1092,7 +1093,7 @@ git
         <div class="project-body">
           <div class="project-tags"><span class="project-tag">Tourism</span><span class="project-tag">Travel</span><span class="project-tag">Responsive</span></div>
           <div class="project-name">Shebapath Travel — Visit Ethiopia</div>
-          <p class="project-desc">A bold, adventure-focused travel website for Shebapath Travel — showcasing Ethiopian highlands tours with stunning photography, tour listings, and a fully responsive desktop & mobile layout.</p>
+          <p class="project-desc">Adventure travel site with tour listings.</p>
           <div class="project-links"><a href="#" class="project-link">↗ View Project</a></div>
         </div>
       </div>
@@ -1104,7 +1105,7 @@ git
         <div class="project-body">
           <div class="project-tags"><span class="project-tag">Tourism</span><span class="project-tag">WordPress</span><span class="project-tag">Responsive</span></div>
           <div class="project-name">Wonder Ethiopia Tour</div>
-          <p class="project-desc">A cinematic tour operator website for Wonder Ethiopia Tour — showcasing Ethiopian destinations, tour packages, and guest services with a stunning desktop & mobile design.</p>
+          <p class="project-desc">Cinematic tour site: destinations and packages.</p>
           <div class="project-links"><a href="https://wonderethiopiatour.com" target="_blank" class="project-link">↗ Live Site</a></div>
         </div>
       </div>
@@ -1116,7 +1117,7 @@ git
         <div class="project-body">
           <div class="project-tags"><span class="project-tag">Coffee</span><span class="project-tag">Branding</span><span class="project-tag">Responsive</span></div>
           <div class="project-name">Biyako Coffee — Ethiopian Coffee Brand</div>
-          <p class="project-desc">A rich, immersive brand website for Biyako Coffee — "Where Passion Meets Quality." A taste of Ethiopia's finest, beautifully presented with deep earthy tones and a premium feel.</p>
+          <p class="project-desc">Premium Ethiopian coffee brand site.</p>
           <div class="project-links"><a href="#" class="project-link">↗ View Project</a></div>
         </div>
       </div>
@@ -1128,7 +1129,7 @@ git
         <div class="project-body">
           <div class="project-tags"><span class="project-tag">Hotel</span><span class="project-tag">Hospitality</span><span class="project-tag">Responsive</span></div>
           <div class="project-name">Bentark Hotel — Dream View Guest House</div>
-          <p class="project-desc">A premium hospitality website for Bentark Hotel — featuring elegant room showcases, a reservation flow, and a clean professional design that builds trust and drives bookings.</p>
+          <p class="project-desc">Hotel site with rooms and a booking flow.</p>
           <div class="project-links"><a href="#" class="project-link">↗ View Project</a></div>
         </div>
       </div>
@@ -1142,7 +1143,7 @@ git
     <div>
       <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Get In Touch</div></div>
       <h2 class="section-title">Let's build your<br/>digital presence.</h2>
-      <p class="contact-intro">Have a project in mind? Want to discuss your website needs? I'd love to hear from you, and I typically respond within 24 hours.</p>
+      <p class="contact-intro">Got a project or a role? I reply within 24 hours.</p>
       <div class="contact-items">
         <div class="contact-bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         <a href="mailto:dagemteshome4@gmail.com" class="contact-item reveal">
@@ -1603,172 +1604,119 @@ git
 })();
 </script>
 <script>
-(function() {
+/* Hero 3D centerpiece: morphing particle orb with orbiting skill tags */
+(function () {
   const canvas = document.getElementById('globeCanvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  if (!canvas || typeof THREE === 'undefined') return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.setClearColor(0x000000, 0);
-
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
-  camera.position.z = 2.8;
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.z = 9.2;
+  const root = new THREE.Group();
+  scene.add(root);
 
-  // ── GLOBE SPHERE ──
-  const radius = 1;
-  const globeGeo = new THREE.SphereGeometry(radius, 64, 64);
-  const globeMat = new THREE.MeshPhongMaterial({
-    color: 0x0B1628,
-    emissive: 0x0d2244,
-    transparent: true,
-    opacity: 0.85,
-    shininess: 60,
+  // Morphing core: wireframe + glowing points on the same displaced sphere
+  const base = new THREE.IcosahedronGeometry(1.55, 12);
+  const orig = base.attributes.position.array.slice();
+  const wire = new THREE.Mesh(base, new THREE.MeshBasicMaterial({ color: 0xC9A84C, wireframe: true, transparent: true, opacity: 0.16 }));
+  const dots = new THREE.Points(base, new THREE.PointsMaterial({ color: 0xE2C068, size: 0.03, transparent: true, opacity: 0.95 }));
+  root.add(wire, dots);
+
+  // Inner glow
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  const g = gc.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(226,192,104,0.85)'); grd.addColorStop(0.35, 'rgba(201,168,76,0.35)'); grd.addColorStop(1, 'rgba(201,168,76,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.scale.set(4.2, 4.2, 1);
+  root.add(glow);
+
+  // Orbit rings
+  const rings = [];
+  [[2.35, 1.15, 0.2], [2.75, 1.45, -0.6], [3.1, 0.9, 1.0]].forEach(function (r, i) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r[0], 0.006, 6, 160), new THREE.MeshBasicMaterial({ color: i === 1 ? 0x4A90D9 : 0xC9A84C, transparent: true, opacity: 0.45 }));
+    ring.rotation.set(r[1], r[2], 0);
+    root.add(ring); rings.push(ring);
   });
-  const globe = new THREE.Mesh(globeGeo, globeMat);
-  scene.add(globe);
 
-  // ── WIREFRAME OVERLAY ──
-  const wireGeo = new THREE.SphereGeometry(radius + 0.002, 32, 32);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0xC9A84C,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.18,
-  });
-  const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-  scene.add(wireMesh);
-
-  // ── GLOWING DOTS ON SURFACE ──
-  const dotCount = 320;
-  const dotPositions = [];
-  const dotGeo = new THREE.BufferGeometry();
-  for (let i = 0; i < dotCount; i++) {
-    const phi   = Math.acos(-1 + (2 * i) / dotCount);
-    const theta = Math.sqrt(dotCount * Math.PI) * phi;
-    dotPositions.push(
-      (radius + 0.015) * Math.sin(phi) * Math.cos(theta),
-      (radius + 0.015) * Math.sin(phi) * Math.sin(theta),
-      (radius + 0.015) * Math.cos(phi)
-    );
+  // Skill tags orbiting
+  function tag(text) {
+    const c = document.createElement('canvas'); const x = c.getContext('2d');
+    x.font = '600 44px Inter, sans-serif';
+    const w = Math.ceil(x.measureText(text).width) + 56; c.width = w; c.height = 84;
+    x.font = '600 44px Inter, sans-serif';
+    x.fillStyle = 'rgba(11,22,40,0.85)'; x.strokeStyle = '#C9A84C'; x.lineWidth = 4;
+    x.beginPath(); x.roundRect ? x.roundRect(2, 2, w - 4, 80, 40) : x.rect(2, 2, w - 4, 80); x.fill(); x.stroke();
+    x.fillStyle = '#E2C068'; x.textBaseline = 'middle'; x.fillText(text, 28, 44);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    s.scale.set(w / 340, 84 / 340, 1);
+    return s;
   }
-  dotGeo.setAttribute('position', new THREE.Float32BufferAttribute(dotPositions, 3));
-  const dotMat = new THREE.PointsMaterial({
-    color: 0xE2C068,
-    size: 0.022,
-    transparent: true,
-    opacity: 0.9,
-    sizeAttenuation: true,
+  const skills = ['React', 'WordPress', 'JavaScript', 'QA Testing', 'WooCommerce', 'SEO', 'UI/UX', 'REST APIs'];
+  const small = window.innerWidth < 640;
+  const tags = (small ? [] : skills).map(function (t, i) {
+    const s = tag(t); root.add(s);
+    return { s: s, ring: rings[i % 3], a: (i / skills.length) * Math.PI * 2, sp: 0.18 + (i % 3) * 0.06 };
   });
-  const dots = new THREE.Points(dotGeo, dotMat);
-  scene.add(dots);
+  const tmp = new THREE.Vector3();
 
-  // ── ORBITING RING ──
-  const ringGeo = new THREE.TorusGeometry(radius + 0.18, 0.003, 16, 120);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xC9A84C, transparent: true, opacity: 0.35 });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.rotation.x = Math.PI / 3;
-  scene.add(ring);
+  let tx = 0, ty = 0, rx = 0, ry = 0, drag = false, lx = 0, ly = 0, spinX = 0, spinY = 0;
+  window.addEventListener('mousemove', function (e) { tx = (e.clientX / window.innerWidth - 0.5); ty = (e.clientY / window.innerHeight - 0.5); });
 
-  // ── SECOND RING ──
-  const ring2Geo = new THREE.TorusGeometry(radius + 0.32, 0.002, 16, 120);
-  const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x6366F1, transparent: true, opacity: 0.2 });
-  const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-  ring2.rotation.x = Math.PI / 5;
-  ring2.rotation.y = Math.PI / 4;
-  scene.add(ring2);
-
-  // ── OUTER GLOW SPHERE ──
-  const glowGeo = new THREE.SphereGeometry(radius + 0.08, 32, 32);
-  const glowMat = new THREE.MeshBasicMaterial({
-    color: 0xC9A84C,
-    transparent: true,
-    opacity: 0.04,
-    side: THREE.BackSide,
-  });
-  scene.add(new THREE.Mesh(glowGeo, glowMat));
-
-  // ── LIGHTS ──
-  const ambientLight = new THREE.AmbientLight(0x334466, 1.2);
-  scene.add(ambientLight);
-
-  const goldLight = new THREE.PointLight(0xC9A84C, 2.5, 10);
-  goldLight.position.set(3, 2, 3);
-  scene.add(goldLight);
-
-  const blueLight = new THREE.PointLight(0x1a4080, 1.5, 8);
-  blueLight.position.set(-3, -1, 2);
-  scene.add(blueLight);
-
-  const rimLight = new THREE.PointLight(0xffffff, 0.4, 6);
-  rimLight.position.set(0, 3, -2);
-  scene.add(rimLight);
-
-  // ── FLOATING PARTICLES AROUND GLOBE ──
-  const particleCount = 180;
-  const pGeo = new THREE.BufferGeometry();
-  const pPos = [];
-  for (let i = 0; i < particleCount; i++) {
-    const r = 1.4 + Math.random() * 0.6;
-    const phi = Math.random() * Math.PI * 2;
-    const theta = Math.random() * Math.PI;
-    pPos.push(
-      r * Math.sin(theta) * Math.cos(phi),
-      r * Math.sin(theta) * Math.sin(phi),
-      r * Math.cos(theta)
-    );
+  function resize() {
+    const w = canvas.clientWidth || 600, h = canvas.clientHeight || 600;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
-  pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pPos, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0xC9A84C, size: 0.012, transparent: true, opacity: 0.5, sizeAttenuation: true
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
+  window.addEventListener('resize', resize);
 
-  // ── RESIZE HANDLER ──
-  function resizeCanvas() {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  // ── MOUSE INTERACTION ──
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
-  });
-
-  // ── ANIMATE ──
+  const pos = base.attributes.position;
   let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.006;
-
-    globe.rotation.y += 0.0025;
-    globe.rotation.x += 0.0003;
-    wireMesh.rotation.y += 0.0025;
-    wireMesh.rotation.x += 0.0003;
-    dots.rotation.y += 0.0025;
-    dots.rotation.x += 0.0003;
-    particles.rotation.y -= 0.001;
-    ring.rotation.z += 0.004;
-    ring2.rotation.z -= 0.003;
-    ring2.rotation.x += 0.001;
-
-    // Gentle mouse follow
-    globe.rotation.x += (mouseY * 0.3 - globe.rotation.x) * 0.02;
-    globe.rotation.y += (mouseX * 0.3 - globe.rotation.y) * 0.02 + 0.0025;
-
-    // Pulsing glow
-    goldLight.intensity = 2.2 + Math.sin(t * 1.5) * 0.5;
-
+  function morph() {
+    const a = pos.array;
+    for (let i = 0; i < a.length; i += 3) {
+      const x = orig[i], y = orig[i + 1], z = orig[i + 2];
+      const n = Math.sin(x * 2.1 + t * 1.3) * Math.cos(y * 2.4 + t) * 0.5 + Math.sin(z * 3.2 + t * 0.8) * 0.5;
+      const k = 1 + n * 0.11;
+      a[i] = x * k; a[i + 1] = y * k; a[i + 2] = z * k;
+    }
+    pos.needsUpdate = true;
+  }
+  function syncTheme() {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    wire.material.color.setHex(light ? 0xA9822F : 0xC9A84C);
+    dots.material.color.setHex(light ? 0x8C6A24 : 0xE2C068);
+    glow.material.opacity = light ? 0.55 : 1;
+  }
+  let frames = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    const page = document.getElementById('page-home');
+    if (page && !page.classList.contains('active')) return;
+    if (frames === 0) { resize(); syncTheme(); }
+    if (reduce && frames > 1) return;
+    frames++;
+    if (frames % 40 === 0) syncTheme();
+    t += 0.012;
+    morph();
+    rx += ((ty * 0.5) - rx) * 0.05; ry += ((tx * 0.8) - ry) * 0.05;
+    root.rotation.x = rx; root.rotation.y = ry + t * 0.25;
+    wire.rotation.y = -t * 0.1;
+    glow.material.opacity = (document.documentElement.getAttribute('data-theme') === 'light' ? 0.5 : 0.85) + Math.sin(t * 2) * 0.12;
+    tags.forEach(function (o) {
+      o.a += o.sp * 0.012;
+      const R = o.ring.geometry.parameters.radius;
+      tmp.set(Math.cos(o.a) * R, Math.sin(o.a) * R, 0).applyEuler(o.ring.rotation);
+      o.s.position.copy(tmp);
+      const depth = (tmp.z + R) / (2 * R);
+      o.s.material.opacity = 0.35 + depth * 0.65;
+    });
     renderer.render(scene, camera);
   }
-  animate();
+  setTimeout(function () { resize(); frame(); }, 60);
 })();
 </script>
 <!-- ── PORTFOLIO CANVAS: Floating geometric shapes ── -->
@@ -2030,14 +1978,14 @@ git
   }
 
   observeStats('.hero-stats', '.hstat-num', [
-    { suffix: '+', val: 10 },
-    { suffix: '%', val: 100 },
+    { suffix: '+', val: 20 },
+    { suffix: '+', val: 3 },
     { suffix: '+', val: 5 },
-    { suffix: '/7', val: 24 },
+    { suffix: '%', val: 100 },
   ]);
 
   observeStats('.about-stats', '.astat-num', [
-    { suffix: '+', val: 10 },
+    { suffix: '+', val: 20 },
     { suffix: '+', val: 5 },
     { suffix: '%', val: 100 },
   ]);
