@@ -37,15 +37,36 @@
       
       position: absolute;
       top: 50%;
-      right: -5%;
+      right: 1%;
       transform: translateY(-50%);
-      width: 680px;
-      height: 680px;
+      width: 640px;
+      height: 640px;
       opacity: 1;
       pointer-events: none;
       z-index: 0;
     }
-    .home-hero > *:not(#globeCanvas) { position: relative; z-index: 1; }
+    .home-hero > *:not(#globeCanvas):not(#heroSocial) { position: relative; z-index: 1; }
+    #heroSocial { position: absolute; top: 50%; right: 1%; transform: translateY(-50%); width: 640px; height: 640px; pointer-events: none; z-index: 0; --hsr: 272px; }
+    .hs-ring { position: absolute; inset: 0; animation: hsSpin 48s linear infinite; }
+    .hs-pos { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--hsr)) rotate(calc(-1 * var(--a))); }
+    .hs-bub { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; pointer-events: auto; color: #fff; background: var(--c); border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent), 0 10px 24px rgba(0,0,0,0.35); animation: hsSpin 48s linear infinite reverse; transition: box-shadow 0.25s; }
+    .hs-bub svg { transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+    .hs-bub:hover svg, .hs-bub:focus-visible svg { transform: scale(1.25) rotate(-8deg); }
+    .hs-bub:hover { box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 30%, transparent), 0 12px 28px rgba(0,0,0,0.4); }
+    .hs-bub:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
+    #heroSocial:hover .hs-ring, #heroSocial:hover .hs-bub, #heroSocial:focus-within .hs-ring, #heroSocial:focus-within .hs-bub { animation-play-state: paused; }
+    .hs-li { --c: #0A66C2; } .hs-ig { --c: #D62976; } .hs-tt { --c: #111; } .hs-tt2 { --c: #25F4EE; color: #111; }
+    @keyframes hsSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .hs-ring, .hs-bub { animation: none; } }
+    @media (max-width: 1320px) { #heroSocial, #globeCanvas { width: 560px; height: 560px; right: -1%; } #heroSocial { --hsr: 238px; } }
+    @media (max-width: 1100px) { #heroSocial, #globeCanvas { right: -8%; } }
+    @media (max-width: 900px) {
+      #heroSocial { position: static; transform: none; width: auto; height: auto; order: 1; margin-top: 1.6rem; pointer-events: auto; }
+      .hero-stats { order: 2; }
+      .hs-ring { position: static; display: flex; gap: 0.8rem; animation: none; }
+      .hs-pos { position: static; width: auto; height: auto; transform: none; }
+      .hs-bub { position: static; animation: none; }
+    }
     @media (max-width: 900px) {
       #globeCanvas { width: 460px; height: 460px; right: -22%; opacity: 0.45; }
     }
@@ -702,6 +723,7 @@
 <div class="page active" id="page-home">
   <section class="home-hero">
     <canvas id="globeCanvas"></canvas>
+    <div id="heroSocial" role="navigation" aria-label="Social media"><div class="hs-ring"><span class="hs-pos" style="--a:-35deg"><a class="hs-bub hs-li" href="https://www.linkedin.com/in/dagopia-teshome/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></span><span class="hs-pos" style="--a:55deg"><a class="hs-bub hs-ig" href="https://www.instagram.com/dagu_teshe/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></span><span class="hs-pos" style="--a:145deg"><a class="hs-bub hs-tt" href="https://www.tiktok.com/@dagiteshee" target="_blank" rel="noopener" aria-label="TikTok @dagiteshee" title="TikTok @dagiteshee"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a></span><span class="hs-pos" style="--a:235deg"><a class="hs-bub hs-tt2" href="https://www.tiktok.com/@dagopia.tech" target="_blank" rel="noopener" aria-label="TikTok @dagopia.tech" title="TikTok @dagopia.tech"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a></span></div></div>
     <div class="hero-tag"><span class="hero-dot"></span> Open to work &amp; freelance projects</div>
     <h1 class="hero-headline">
       Turning ideas into<br/>
@@ -1678,7 +1700,7 @@
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.z = 9.2;
+  camera.position.z = 10.5;
   const root = new THREE.Group();
   scene.add(root);
 
@@ -1701,7 +1723,7 @@
 
   // Orbit rings
   const rings = [];
-  [[2.35, 1.15, 0.2], [2.75, 1.45, -0.6], [3.1, 0.9, 1.0]].forEach(function (r, i) {
+  [[2.25, 0.95, 0.25], [2.6, 1.1, -0.55], [2.9, 0.7, 0.95]].forEach(function (r, i) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(r[0], 0.006, 6, 160), new THREE.MeshBasicMaterial({ color: i === 1 ? 0x4A90D9 : 0xC9A84C, transparent: true, opacity: 0.45 }));
     ring.rotation.set(r[1], r[2], 0);
     root.add(ring); rings.push(ring);
@@ -1717,14 +1739,17 @@
     x.beginPath(); x.roundRect ? x.roundRect(2, 2, w - 4, 80, 40) : x.rect(2, 2, w - 4, 80); x.fill(); x.stroke();
     x.fillStyle = '#E2C068'; x.textBaseline = 'middle'; x.fillText(text, 28, 44);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
-    s.scale.set(w / 340, 84 / 340, 1);
+    s.scale.set(w / 270, 84 / 270, 1);
+    s.userData.base = s.scale.clone();
     return s;
   }
-  const skills = ['React', 'WordPress', 'JavaScript', 'QA Testing', 'WooCommerce', 'SEO', 'UI/UX', 'REST APIs'];
+  const skills = ['React', 'WordPress', 'JavaScript', 'HTML5 & CSS3', 'PHP', 'WooCommerce', 'Elementor', 'QA Testing', 'SEO', 'UI/UX', 'REST APIs', 'Figma'];
   const small = window.innerWidth < 640;
+  // 4 tags per ring, 90deg apart; rings offset by 30deg and all move at one speed, so spacing never changes
   const tags = (small ? [] : skills).map(function (t, i) {
     const s = tag(t); root.add(s);
-    return { s: s, ring: rings[i % 3], a: (i / skills.length) * Math.PI * 2, sp: 0.18 + (i % 3) * 0.06 };
+    const r = i % 3, k = Math.floor(i / 3);
+    return { s: s, ring: rings[r], a: k * Math.PI / 2 + r * Math.PI / 6, sp: 0.22 };
   });
   const tmp = new THREE.Vector3();
 
@@ -1776,7 +1801,23 @@
       tmp.set(Math.cos(o.a) * R, Math.sin(o.a) * R, 0).applyEuler(o.ring.rotation);
       o.s.position.copy(tmp);
       const depth = (tmp.z + R) / (2 * R);
-      o.s.material.opacity = 0.35 + depth * 0.65;
+      // cancel perspective shrink so back tags stay readable (keep a slight depth cue)
+      const f = (camera.position.z - tmp.z) / camera.position.z * (0.88 + depth * 0.12);
+      o.s.scale.set(o.s.userData.base.x * f, o.s.userData.base.y * f, 1);
+      o.z = tmp.z; o.target = 0.6 + depth * 0.4;
+      o.p = o.s.getWorldPosition(o.p || new THREE.Vector3()).project(camera);
+    });
+    // If two tags cross on screen, fade the one behind so labels never pile up
+    for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) {
+      const A = tags[i], B = tags[j];
+      const dx = Math.abs(A.p.x - B.p.x) * camera.aspect, dy = Math.abs(A.p.y - B.p.y);
+      const wx = (A.s.scale.x + B.s.scale.x) / 2 / 4.03, wy = (A.s.scale.y + B.s.scale.y) / 2 / 4.03;
+      if (dx < wx * 1.05 && dy < wy * 1.3) { const back = A.z < B.z ? A : B; back.target = 0.08; }
+    }
+    tags.forEach(function (o) {
+      const cur = o.cur === undefined ? o.target : o.cur;
+      o.cur = cur + (o.target - cur) * (reduce ? 1 : 0.15);
+      o.s.material.opacity = o.cur;
     });
     renderer.render(scene, camera);
   }
